@@ -1,0 +1,19 @@
+workflows:
+default-workflow:
+name: Android Build
+max-ege-duration: 60
+environment:
+groups:
+- android_sdk
+triggering:
+events:
+- push
+scripts:
+- name: Set up keystore
+script: |
+keytool -genkeypair -alias upload -keyalg RSA -keysize 2048 -validity 10000 -keystore upload.keystore -storepass 123456 -keypass 123456 -dname "CN=Android, OU=Android, O=Android, L=Android, C=US"
+- name: Build Android app
+script:
+./gradlew bundleRelease
+artifacts:
+- app/build/outputs/bundle/release/*.
