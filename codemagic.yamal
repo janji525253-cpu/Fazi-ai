@@ -1,1 +1,15 @@
-
+  android-workflow:
+    name: Android Build
+    max-build-duration: 60
+    environment:
+      groups:
+        - android_sdk
+    triggering:
+      events:
+        - push
+    scripts:
+      - name: Build Android Debug APK
+        script: ./gradlew assembleDebug
+    artifacts:
+      - app/build/outputs/apk/**/*.apk
+      
